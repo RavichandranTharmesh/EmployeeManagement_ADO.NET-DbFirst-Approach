@@ -1,0 +1,17 @@
+﻿@model EmployeeManagement_ADO.Models.Employee
+
+<div class="container mt-4">
+    <h2>Delete Employee</h2>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete <b>@Model.Name</b> ?
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(m => m.Id)
+
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a class="btn btn-secondary" href="/Employees/Index">Cancel</a>
+    }
+</div>

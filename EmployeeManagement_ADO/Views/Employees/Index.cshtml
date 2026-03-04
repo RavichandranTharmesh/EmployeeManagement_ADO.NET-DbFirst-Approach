@@ -1,0 +1,54 @@
+﻿@model List<EmployeeManagement_ADO.Models.Employee>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Employees</h2>
+
+        <div class="mb-3">
+            <a class="btn btn-success" href="/Employees/Create">+ Add Employee</a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th style="width:80px;">S.No</th>
+                <th style="width:80px;">Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Job Position</th>
+                <th style="width:180px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                int sn = 1;
+                foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@sn</td>
+                        <td>@e.Id</td>
+                        <td>@e.Name</td>
+                        <td>@e.Email</td>
+                        <td>@e.JobPosition</td>
+                        <td>
+                            <a class="btn btn-sm btn-warning" href="/Employees/Edit/@e.Id">Edit</a>
+                            <a class="btn btn-sm btn-danger" href="/Employees/Delete/@e.Id">Delete</a>
+                        </td>
+                    </tr>
+                    sn++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">No employees found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

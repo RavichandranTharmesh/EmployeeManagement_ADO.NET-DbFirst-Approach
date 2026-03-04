@@ -1,0 +1,28 @@
+﻿@model EmployeeManagement_ADO.Models.PublicHoliday
+
+<div class="container mt-4">
+    <h2>Edit Holiday</h2>
+
+    @if (ViewBag.Msg != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Msg</div>
+    }
+
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="mb-3">
+            <label>Date</label>
+            @Html.TextBoxFor(m => m.HolidayDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        </div>
+
+        <div class="mb-3">
+            <label>Name</label>
+            @Html.TextBoxFor(m => m.HolidayName, new { @class = "form-control" })
+        </div>
+
+        <button class="btn btn-primary" type="submit">Update</button>
+        <a class="btn btn-secondary" href="/WorkingDays/HolidayList">Cancel</a>
+    }
+</div>
